@@ -3,19 +3,6 @@
 import React, { FormEvent, useEffect, useRef, useState } from "react";
 import SiteChrome from "@/components/SiteChrome";
 
-type Sport = {
-  num: string;
-  tall: boolean;
-  short: boolean;
-  img: string;
-  slot: string;
-  tag: string;
-  name: string;
-  fields: string;
-  desc: string;
-  ph: string;
-};
-
 function ScoreboardCount({
   value,
   size = "lg",
@@ -126,58 +113,6 @@ export default function HomePage() {
   const [sent, setSent] = useState(false);
   const [lightbox, setLightbox] = useState<{ items: { src: string; alt: string }[]; index: number } | null>(null);
   const heroBgRef = useRef<HTMLDivElement>(null);
-  const fieldRef = useRef<HTMLDivElement>(null);
-
-  const sports: Sport[] = [
-    {
-      num: "1",
-      tall: false,
-      short: true,
-      img: "/images/sport-rocket.jpg",
-      slot: "sport-rocket",
-      tag: "Football",
-      name: "Rocket Football",
-      fields: "Game field + practice field",
-      desc: "Rocket Football gets a home of its own: one field for games, one for practice, and no more juggling the schedule.",
-      ph: "Rocket football photo",
-    },
-    {
-      num: "2",
-      tall: true,
-      short: false,
-      img: "/images/sport-flag.jpg",
-      slot: "sport-flag",
-      tag: "Football",
-      name: "Flag Football",
-      fields: "3 flag football fields",
-      desc: "Three fields where our youngest players learn the game, with steady practice times parents can plan around.",
-      ph: "Flag football photo",
-    },
-    {
-      num: "3",
-      tall: true,
-      short: false,
-      img: "/images/sport-baseball.jpg",
-      slot: "sport-baseball",
-      tag: "Diamond",
-      name: "Baseball",
-      fields: "2 fields + indoor batting cages",
-      desc: "Two diamonds for SJBSA, plus indoor batting cages for early-season reps.",
-      ph: "Baseball photo",
-    },
-    {
-      num: "4",
-      tall: false,
-      short: true,
-      img: "/images/sport-softball.jpg",
-      slot: "sport-softball",
-      tag: "Diamond",
-      name: "Softball",
-      fields: "2 softball fields",
-      desc: "Two softball fields. 1 of them will also serve as a Miracle League field.",
-      ph: "Softball photo",
-    },
-  ];
 
   const mission = [
     { n: "1", h: "Room for every player", t: "Local programs won’t have to cap sign-ups because they’ve run out of fields." },
@@ -234,6 +169,19 @@ export default function HomePage() {
     { no: "3", i: "NF", n: "Nanci Fenrick", r: "Secretary / Treasurer" },
     { no: "4", i: "PK", n: "Paul Knapp", r: "Community Outreach" },
     { no: "5", i: "MF", n: "Michael Fernandez", r: "Fundraising Director" },
+    { no: "6", i: "SC", n: "Scott Crawford", r: "" },
+    { no: "7", i: "JC", n: "Jennifer Cole", r: "" },
+    { no: "8", i: "JA", n: "Joey Andrews", r: "" },
+    { no: "9", i: "HB", n: "Hilda Banyon", r: "" },
+    { no: "10", i: "MS", n: "Marcy Simpson", r: "" },
+    { no: "11", i: "MS", n: "Marla Schneider", r: "" },
+    { no: "12", i: "GE", n: "Grayson Ege", r: "" },
+    { no: "13", i: "AK", n: "Allie Knapp", r: "" },
+    { no: "14", i: "AB", n: "Angela Bell", r: "" },
+    { no: "15", i: "KZ", n: "Kellie Zehm", r: "" },
+    { no: "16", i: "MT", n: "Michelle Taylor", r: "" },
+    { no: "17", i: "JB", n: "James Barber", r: "" },
+    { no: "18", i: "DV", n: "DJ Vermilyer", r: "" },
   ];
 
   const notSent = !sent;
@@ -393,7 +341,7 @@ export default function HomePage() {
                 color: '#E7BA22',
               }}
             >
-              St. Joseph, Michigan · Ages 5–18
+              St. Joseph, Michigan
             </div>
             <h1
               className="sj-hero-title"
@@ -407,25 +355,22 @@ export default function HomePage() {
                 margin: '26px 0 0',
               }}
             >
-              <span style={{ display: 'block' }}>One Park.</span>
-              <span style={{ display: 'block', color: '#E7BA22' }}>Many Sports.</span>
-              <span style={{ display: 'block', color: 'transparent', WebkitTextStroke: '2px #fff' }}>
-                Every Kid.
-              </span>
+              <span style={{ display: 'block' }}>Build.</span>
+              <span style={{ display: 'block', color: '#E7BA22' }}>Play.</span>
+              <span style={{ display: 'block' }}>Belong.</span>
             </h1>
             <p
               style={{
                 fontSize: 'clamp(17px,1.5vw,20px)',
                 lineHeight: 1.55,
                 color: '#E4E9F2',
-                maxWidth: '520px',
+                maxWidth: '680px',
                 margin: '28px 0 0',
                 whiteSpace: 'pre-line',
               }}
             >
               {`Bringing football, baseball, softball, and more together.
-A place for St. Joseph kids to play, grow, and thrive.
-Built for ages 5–18 and every ability.`}
+A place for St. Joseph kids to play, grow, and thrive.`}
             </p>
             <div
               style={{
@@ -461,16 +406,16 @@ Built for ages 5–18 and every ability.`}
           <div className="sj-hero-spacer" style={{ height: 'clamp(56px,8vh,96px)' }} />
         </div>
       </section>
-      <section id="about" data-screen-label="About" className="sj-section-pad sj-section-y" style={{position: 'relative', maxWidth: '1280px', margin: '0 auto', padding: '110px 28px'}}>
+      <section id="vision" data-screen-label="Vision" className="sj-section-pad sj-section-y" style={{position: 'relative', maxWidth: '1280px', margin: '0 auto', padding: '110px 28px'}}>
         <div style={{display: 'block'}}>
           <div style={{position: 'relative', maxWidth: '820px'}}>
             <div style={{position: 'relative', fontSize: '12px', fontWeight: '900', letterSpacing: '.22em', textTransform: 'uppercase', color: '#00214D', display: 'flex', alignItems: 'center', gap: '12px'}}>
               About the Foundation
             </div>
-            <h2 className="sj-nowrap-safe" style={{position: 'relative', fontWeight: '900', fontStyle: 'italic', textTransform: 'uppercase', fontSize: 'clamp(32px,4.6vw,64px)', lineHeight: 'calc(1em + 10px)', letterSpacing: '-.02em', margin: '16px 0 0', color: '#00214D', whiteSpace: 'nowrap'}}>
-              Room for every
+            <h2 style={{position: 'relative', fontWeight: '900', fontStyle: 'italic', textTransform: 'uppercase', fontSize: 'clamp(32px,4.6vw,64px)', lineHeight: 'calc(1em + 10px)', letterSpacing: '-.02em', margin: '16px 0 0', color: '#00214D'}}>
+              Building a home
               <br />
-              kid on the roster.
+              for youth sports.
             </h2>
             <p style={{fontSize: '19px', lineHeight: 'calc(1em + 10px)', margin: '20px 0 0', maxWidth: '620px', textWrap: 'pretty'}}>
               St. Joseph Youth Sports Foundation is working toward a simple promise: a family’s budget or a child’s physical ability should never decide who gets to play.
@@ -605,6 +550,49 @@ Built for ages 5–18 and every ability.`}
             ))}
           </div>
         </div>
+        <div className="sj-testimonials">
+          <div className="sj-section-pad" style={{position: 'relative', zIndex: 1, maxWidth: '1100px', margin: '0 auto', padding: '88px 28px'}}>
+            {[
+              {
+                quote:
+                  'Back-to-back state championships started with the opportunity to play. This park will create that opportunity for future generations.',
+                name: 'Lainie Dorow',
+                role: 'Quarterback, St. Joseph Bears Flag Football Michigan High School State Champions (2025 & 2026)',
+                img: '/images/testimonials/lainie-dorow.png',
+                align: 'left' as const,
+              },
+              {
+                quote:
+                  'Youth sports have given our boys so much. The Hanson Family Sports Park will help ensure future generations have those same opportunities.',
+                name: 'Andrea Smith',
+                role: 'St. Joseph Youth Football Parent',
+                img: '/images/testimonials/andrea-smith.png',
+                align: 'right' as const,
+              },
+            ].map((t) => (
+              <blockquote key={t.name} className={`sj-testimonial sj-testimonial-${t.align}`}>
+                <div className="sj-testimonial-copy">
+                  <p className="sj-testimonial-quote">
+                    <span className="sj-testimonial-mark" aria-hidden="true">
+                      “
+                    </span>
+                    {t.quote}
+                    <span className="sj-testimonial-mark" aria-hidden="true">
+                      ”
+                    </span>
+                  </p>
+                  <footer className="sj-testimonial-meta">
+                    <cite className="sj-testimonial-name">{t.name}</cite>
+                    <span className="sj-testimonial-role">{t.role}</span>
+                  </footer>
+                </div>
+                <div className="sj-testimonial-photo">
+                  <img src={t.img} alt={t.name} width={148} height={148} />
+                </div>
+              </blockquote>
+            ))}
+          </div>
+        </div>
         <div style={{position: 'relative', background: '#F3F1EA', color: '#1A1F21', padding: '80px 0', overflow: 'hidden'}}>
           <div className="sj-section-pad" style={{position: 'relative', zIndex: 1, maxWidth: '1280px', margin: '0 auto', padding: '0 28px'}}>
             <div style={{maxWidth: '560px'}}>
@@ -646,46 +634,11 @@ Built for ages 5–18 and every ability.`}
                   </div>
                   <div className="sj-team-meta">
                     <h4>{b.n}</h4>
-                    <p>{b.r}</p>
+                    {b.r ? <p>{b.r}</p> : null}
                   </div>
                 </article>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-      <section id="programs" data-screen-label="Sports" className="sj-section-y" style={{position: 'relative', background: '#2F7E2E', color: '#fff', overflow: 'hidden', borderRadius: '0', margin: '0', padding: '120px 0 110px'}}>
-        <div style={{position: 'absolute', inset: '0', overflow: 'hidden', pointerEvents: 'none'}}>
-          <div ref={fieldRef} className="sj-fixed-bg" style={{position: 'absolute', left: '0', right: '0', top: '0', bottom: '0', backgroundColor: '#1F5A22', backgroundImage: 'url(/images/img-programs.jpg)', backgroundSize: 'cover', backgroundPosition: 'center 30%', backgroundRepeat: 'no-repeat', backgroundAttachment: 'fixed'}}>
-          </div>
-        </div>
-        <div style={{position: 'absolute', inset: '0', background: 'linear-gradient(180deg,rgba(0,33,77,.85) 0%,rgba(0,33,77,.6) 30%,rgba(0,33,77,.45) 60%,rgba(0,20,10,.55) 100%)', pointerEvents: 'none'}}>
-        </div>
-        <div className="sj-section-pad" style={{position: 'relative', maxWidth: '1280px', margin: '0 auto', padding: '0 28px'}}>
-          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'end', gap: '24px', flexWrap: 'wrap'}}>
-            <div>
-              <div style={{fontSize: '12px', fontWeight: '900', letterSpacing: '.22em', textTransform: 'uppercase', color: '#E7BA22', display: 'flex', alignItems: 'center', gap: '12px'}}>
-                Programs
-              </div>
-              <h2 className="sj-nowrap-safe" style={{fontWeight: '900', fontStyle: 'italic', textTransform: 'uppercase', fontSize: 'clamp(34px,4.6vw,64px)', lineHeight: 'calc(1em + 10px)', letterSpacing: '-.02em', margin: '16px 0 0', textShadow: '0 4px 24px rgba(0,0,0,.45)', whiteSpace: 'nowrap'}}>
-                Pick your <span style={{color: '#E7BA22'}}>game.</span>
-              </h2>
-              <p style={{maxWidth: '620px', fontSize: '18px', lineHeight: 'calc(1em + 10px)', color: '#FFFFFF', margin: '20px 0 0', textShadow: '0 2px 12px rgba(0,0,0,.45)'}}>
-                Football in the fall and ball fields all summer. The park is planned around the sports St. Joseph kids already love, for ages 5–18 and every skill level.
-              </p>
-            </div>
-          </div>
-          <div className="sj-sports-grid">
-            {sports.map((p) => (
-              <a key={p.num} id={p.slot} href="#contact" className="sj-sports-card">
-                <img src={p.img} alt={p.ph} />
-                <span className="sj-sports-shade" aria-hidden="true" />
-                <span className="sj-sports-num" aria-hidden="true">
-                  {p.num}
-                </span>
-                <h3>{p.name}</h3>
-              </a>
-            ))}
           </div>
         </div>
       </section>
@@ -1176,29 +1129,6 @@ Built for ages 5–18 and every ability.`}
               </>
             ) : null}
           </form>
-        </div>
-      </section>
-      <section id="sponsors" data-screen-label="Sponsors" className="sj-section-y" style={{background: '#EEF1F5', padding: '100px 0'}}>
-        <div className="sj-section-pad" style={{maxWidth: '1280px', margin: '0 auto', padding: '0 28px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,400px),1fr))', gap: '56px', alignItems: 'center'}}>
-          <div>
-            <div style={{fontSize: '12px', fontWeight: '900', letterSpacing: '.22em', textTransform: 'uppercase', color: '#00214D', display: 'flex', alignItems: 'center', gap: '12px'}}>
-              Our Sponsors
-            </div>
-            <h2 style={{fontWeight: '900', fontStyle: 'italic', textTransform: 'uppercase', fontSize: 'clamp(34px,4vw,54px)', lineHeight: 'calc(1em + 10px)', letterSpacing: '-.02em', margin: '16px 0 0', color: '#00214D'}}>
-              Partners behind every play.
-            </h2>
-            <p style={{fontSize: '17px', lineHeight: 'calc(1em + 10px)', margin: '22px 0 0', maxWidth: '460px', color: '#3A4554'}}>
-              Every fundraiser we host is made possible by businesses right here in Southwest Michigan. Want to put your name behind an event or part of the park? Let’s talk.
-            </p>
-            <a href="#contact" style={{display: 'inline-block', marginTop: '28px', background: '#00214D', color: '#fff', padding: '16px 30px', transform: 'skewX(-12deg)', borderRadius: '10px', fontWeight: '900', fontSize: '14px', letterSpacing: '.08em', textTransform: 'uppercase'}} data-hover='{"background": "#E7BA22", "color": "#00214D"}'>
-              <span style={{display: 'inline-block', transform: 'skewX(12deg)'}}>
-                Sponsor the Park
-              </span>
-            </a>
-          </div>
-          <div style={{border: '2px solid #00214D', padding: '20px', background: '#fff', boxShadow: '12px 12px 0 #E7BA22'}}>
-            <img src="/images/img-2.jpg" alt="Event sponsors: North Pier Brewing, LeValley, DK Boutique, Silver Beach Pizza, Ravitron, L&M Fab Tech, RMB, CPM Construction, M Squared, Honor Credit Union, Abonmarche, Hanson International" style={{display: 'block', width: '100%', maxHeight: '620px', objectFit: 'contain'}} />
-          </div>
         </div>
       </section>
       {lightbox ? (

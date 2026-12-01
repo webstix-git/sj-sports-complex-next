@@ -5,8 +5,8 @@ type SiteFooterProps = {
 };
 
 const explore = [
-  { href: "about", label: "Mission" },
-  { href: "programs", label: "Sports" },
+  { href: "vision", label: "Vision" },
+  { href: "story", label: "Our Story" },
   { href: "miracle", label: "Miracle Field" },
   { href: "park", label: "The Park" },
   { href: "gallery", label: "Gallery" },

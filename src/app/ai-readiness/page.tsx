@@ -38,9 +38,8 @@ function Faq({ q, a }: { q: string; a: ReactNode }) {
 }
 
 const keyPages = [
-  { href: "/#about", label: "About" },
+  { href: "/#vision", label: "Vision" },
   { href: "/#story", label: "Our Story" },
-  { href: "/#programs", label: "Sports" },
   { href: "/#miracle", label: "Miracle Field" },
   { href: "/#park", label: "The Park" },
   { href: "/#gallery", label: "Gallery" },

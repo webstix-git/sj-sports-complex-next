@@ -7,20 +7,11 @@ type SiteHeaderProps = {
   home?: boolean;
 };
 
-type NavChild = { href: string; label: string };
-type NavItem = { href: string; label: string; children?: readonly NavChild[] };
-
-const sportsChildren = [
-  { href: "sport-rocket", label: "Rocket Football" },
-  { href: "sport-flag", label: "Flag Football" },
-  { href: "sport-baseball", label: "Baseball" },
-  { href: "sport-softball", label: "Softball" },
-  { href: "miracle", label: "Miracle Field" },
-] as const;
+type NavItem = { href: string; label: string };
 
 const nav: readonly NavItem[] = [
-  { href: "about", label: "About" },
-  { href: "programs", label: "Sports", children: sportsChildren },
+  { href: "vision", label: "Vision" },
+  { href: "story", label: "Our Story" },
   { href: "park", label: "The Park" },
   { href: "gallery", label: "Gallery" },
   { href: "location", label: "Location" },
@@ -28,12 +19,8 @@ const nav: readonly NavItem[] = [
 ];
 
 const spyTargets = [
-  "about",
-  "programs",
-  "sport-rocket",
-  "sport-flag",
-  "sport-baseball",
-  "sport-softball",
+  "vision",
+  "story",
   "miracle",
   "park",
   "gallery",
@@ -41,23 +28,11 @@ const spyTargets = [
   "contact",
 ] as const;
 
-function sectionToNavId(sectionId: string): string {
-  if (
-    sectionId === "programs" ||
-    sectionId === "miracle" ||
-    sectionId.startsWith("sport-")
-  ) {
-    return "programs";
-  }
-  return sectionId;
-}
-
 export default function SiteHeader({ home = false }: SiteHeaderProps) {
   const headerRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLImageElement>(null);
   const headInnerRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [sportsOpen, setSportsOpen] = useState(false);
   const [scrolledSolid, setScrolledSolid] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
   const solid = !home || scrolledSolid;
@@ -67,7 +42,7 @@ export default function SiteHeader({ home = false }: SiteHeaderProps) {
       const lg = logoRef.current;
       const hi = headInnerRef.current;
       if (lg) {
-        lg.style.height = "72px";
+        lg.style.height = "96px";
         lg.style.filter = "none";
       }
       if (hi) hi.style.minHeight = "0";
@@ -86,7 +61,7 @@ export default function SiteHeader({ home = false }: SiteHeaderProps) {
       if (lg) {
         const narrow = window.matchMedia("(max-width: 1024px)").matches;
         if (!narrow) {
-          lg.style.height = nextSolid ? "72px" : "160px";
+          lg.style.height = nextSolid ? "96px" : "192px";
         } else {
           lg.style.height = "";
         }
@@ -101,7 +76,7 @@ export default function SiteHeader({ home = false }: SiteHeaderProps) {
         const el = document.getElementById(id);
         if (!el) continue;
         if (el.getBoundingClientRect().top <= marker) {
-          current = sectionToNavId(id);
+          current = id;
         }
       }
       setActiveId(current);
@@ -120,17 +95,11 @@ export default function SiteHeader({ home = false }: SiteHeaderProps) {
   }, [home]);
 
   useEffect(() => {
-    if (!menuOpen) {
-      setSportsOpen(false);
-      return;
-    }
+    if (!menuOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMenuOpen(false);
-        setSportsOpen(false);
-      }
+      if (e.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -142,7 +111,7 @@ export default function SiteHeader({ home = false }: SiteHeaderProps) {
   const link = (id: string) => (home ? `#${id}` : `/#${id}`);
   const homeHref = home ? "#top" : "/";
   const headerSolid = solid || menuOpen;
-  const ink = headerSolid ? "#00214D" : "#fff";
+  const ink = "#fff";
 
   return (
     <header
@@ -154,10 +123,10 @@ export default function SiteHeader({ home = false }: SiteHeaderProps) {
         left: 0,
         right: 0,
         zIndex: 30,
-        background: headerSolid ? "#fff" : "transparent",
+        background: headerSolid ? "#00214D" : "transparent",
         color: ink,
-        borderBottom: headerSolid ? "1px solid rgba(0,33,77,.08)" : "0",
-        boxShadow: headerSolid ? "0 8px 24px rgba(0,33,77,.08)" : "none",
+        borderBottom: headerSolid ? "1px solid rgba(255,255,255,.1)" : "0",
+        boxShadow: headerSolid ? "0 10px 28px rgba(0,0,0,.28)" : "none",
         transition: "background .3s ease,box-shadow .3s ease,border-color .3s ease,color .3s ease",
       }}
     >
@@ -167,13 +136,13 @@ export default function SiteHeader({ home = false }: SiteHeaderProps) {
         style={{
           maxWidth: "1280px",
           margin: "0 auto",
-          padding: solid ? "10px 28px" : "8px 28px 12px",
+          padding: solid ? "12px 28px" : "8px 28px 12px",
           minHeight: "0",
           transition: "min-height .3s ease,padding .3s ease",
           display: "grid",
           gridTemplateColumns: "auto minmax(0,1fr)",
           alignItems: solid ? "center" : "flex-start",
-          gap: "16px",
+          gap: solid ? "28px" : "16px",
         }}
       >
         <a
@@ -199,7 +168,7 @@ export default function SiteHeader({ home = false }: SiteHeaderProps) {
             src="/images/logo.png"
             alt="St. Joseph Youth Sports Foundation logo"
             style={{
-              height: home && !solid ? "160px" : "72px",
+              height: home && !solid ? "192px" : "96px",
               width: "auto",
               display: "block",
               flexShrink: 0,
@@ -211,62 +180,34 @@ export default function SiteHeader({ home = false }: SiteHeaderProps) {
               boxSizing: "border-box",
             }}
           />
-          <span className="site-brand-text">
-            <span className="site-brand-name">St. Joseph Youth Sports</span>
-            <span className="site-brand-tag">Foundation · Est. 2021</span>
-          </span>
         </a>
 
         <div className={`site-header-right${solid ? " is-sticky" : ""}`}>
-          {!solid && (
-            <a
-              href="tel:2694146048"
-              className="site-header-cta"
-            >
-              <span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" />
-                </svg>
-                <span className="site-header-cta-label">269-414-6048</span>
-              </span>
-            </a>
-          )}
-
           <nav className="site-nav-desktop" aria-label="Primary">
-            {nav.map((item) =>
-              item.children ? (
-                <div key={item.href} className="site-nav-dropdown">
-                  <a
-                    href={link(item.href)}
-                    className={activeId === item.href ? "is-active" : undefined}
-                    aria-current={activeId === item.href ? "true" : undefined}
-                    aria-haspopup="true"
-                  >
-                    {item.label}
-                    <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-                      <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </a>
-                  <div className="site-nav-menu" role="menu">
-                    {item.children.map((child) => (
-                      <a key={child.href} href={link(child.href)} role="menuitem">
-                        {child.label}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <a
-                  key={item.href}
-                  href={link(item.href)}
-                  className={activeId === item.href ? "is-active" : undefined}
-                  aria-current={activeId === item.href ? "true" : undefined}
-                >
-                  {item.label}
-                </a>
-              )
-            )}
+            {nav.map((item) => (
+              <a
+                key={item.href}
+                href={link(item.href)}
+                className={activeId === item.href ? "is-active" : undefined}
+                aria-current={activeId === item.href ? "true" : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
           </nav>
+
+          <a
+            href="mailto:sjyouthsports@gmail.com"
+            className="site-header-cta"
+          >
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 6-10 7L2 6" />
+              </svg>
+              <span className="site-header-cta-label">sjyouthsports@gmail.com</span>
+            </span>
+          </a>
 
           <button
             type="button"
@@ -292,59 +233,17 @@ export default function SiteHeader({ home = false }: SiteHeaderProps) {
         hidden={!menuOpen}
       >
         <nav aria-label="Mobile">
-          {nav.map((item) =>
-            item.children ? (
-              <div key={item.href} className="site-mobile-dropdown">
-                <button
-                  type="button"
-                  className={`site-mobile-dropdown-trigger${activeId === item.href ? " is-active" : ""}`}
-                  aria-expanded={sportsOpen}
-                  onClick={() => setSportsOpen((o) => !o)}
-                >
-                  <span>{item.label}</span>
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <path
-                      d={sportsOpen ? "M2.5 7.5 6 4l3.5 3.5" : "M2.5 4.5 6 8l3.5-3.5"}
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </button>
-                {sportsOpen ? (
-                  <div className="site-mobile-submenu">
-                    <a
-                      href={link(item.href)}
-                      className={activeId === item.href ? "is-active" : undefined}
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      All Sports
-                    </a>
-                    {item.children.map((child) => (
-                      <a
-                        key={child.href}
-                        href={link(child.href)}
-                        onClick={() => setMenuOpen(false)}
-                      >
-                        {child.label}
-                      </a>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-            ) : (
-              <a
-                key={item.href}
-                href={link(item.href)}
-                className={activeId === item.href ? "is-active" : undefined}
-                aria-current={activeId === item.href ? "true" : undefined}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label}
-              </a>
-            )
-          )}
+          {nav.map((item) => (
+            <a
+              key={item.href}
+              href={link(item.href)}
+              className={activeId === item.href ? "is-active" : undefined}
+              aria-current={activeId === item.href ? "true" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
       </div>
     </header>
