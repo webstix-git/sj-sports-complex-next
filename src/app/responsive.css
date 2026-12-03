@@ -655,7 +655,8 @@ body {
   margin-top: 0;
 }
 
-#faq {
+#faq,
+#testimonials {
   scroll-margin-top: 96px;
 }
 

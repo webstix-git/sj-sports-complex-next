@@ -846,7 +846,7 @@ A place for St. Joseph kids to play, grow, and thrive.`}
             ))}
           </div>
         </div>
-        <div className="sj-testimonials">
+        <div id="testimonials" className="sj-testimonials" data-screen-label="Testimonials">
           <div className="sj-section-pad" style={{position: 'relative', zIndex: 1, maxWidth: '1100px', margin: '0 auto', padding: '88px 28px'}}>
             {[
               {

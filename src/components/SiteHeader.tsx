@@ -12,6 +12,7 @@ type NavItem = { href: string; label: string };
 const nav: readonly NavItem[] = [
   { href: "vision", label: "Vision" },
   { href: "story", label: "Our Story" },
+  { href: "testimonials", label: "Testimonials" },
   { href: "park", label: "The Park" },
   { href: "gallery", label: "Gallery" },
   { href: "faq", label: "FAQ" },
@@ -21,6 +22,7 @@ const nav: readonly NavItem[] = [
 const spyTargets = [
   "vision",
   "story",
+  "testimonials",
   "miracle",
   "park",
   "gallery",
