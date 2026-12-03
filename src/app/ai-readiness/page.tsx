@@ -247,7 +247,7 @@ export default function AiReadinessPage() {
         />
         <Faq
           q="Who is on the board?"
-          a="Nicole Schmitt (President), Ryan Cheevers (Vice President), Nanci Fenrick (Secretary / Treasurer), Paul Knapp (Community Outreach), and Michael Fernandez (Fundraising Director)."
+          a="Nicole Schmitt (Board Chair); Paul Knapp and Michael Fernandez (Campaign Chairs); cabinet members Scott Crawford, Jennifer Cole, Joey Andrews, Hilda Banyon, Marcy Simpson, Marla Schneider, Grayson Ege, Allie Knapp, Angela Bell, Kellie Zehm, Michelle Taylor, James Barber, and DJ Vermilyer; Ryan Cheevers (Marketing Director); and Sydney Schroeder (Campaign Coordinator)."
         />
       </PolicySection>
 

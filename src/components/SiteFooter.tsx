@@ -11,6 +11,7 @@ const explore = [
   { href: "park", label: "The Park" },
   { href: "gallery", label: "Gallery" },
   { href: "location", label: "Location" },
+  { href: "faq", label: "FAQ" },
   { href: "contact", label: "Contact" },
 ] as const;
 

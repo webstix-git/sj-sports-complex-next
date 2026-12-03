@@ -14,7 +14,7 @@ const nav: readonly NavItem[] = [
   { href: "story", label: "Our Story" },
   { href: "park", label: "The Park" },
   { href: "gallery", label: "Gallery" },
-  { href: "location", label: "Location" },
+  { href: "faq", label: "FAQ" },
   { href: "contact", label: "Contact" },
 ];
 
@@ -25,6 +25,7 @@ const spyTargets = [
   "park",
   "gallery",
   "location",
+  "faq",
   "contact",
 ] as const;
 
@@ -43,7 +44,6 @@ export default function SiteHeader({ home = false }: SiteHeaderProps) {
       const hi = headInnerRef.current;
       if (lg) {
         lg.style.height = "96px";
-        lg.style.filter = "none";
       }
       if (hi) hi.style.minHeight = "0";
       return;
@@ -65,7 +65,6 @@ export default function SiteHeader({ home = false }: SiteHeaderProps) {
         } else {
           lg.style.height = "";
         }
-        lg.style.filter = nextSolid || narrow ? "none" : "drop-shadow(0 8px 18px rgba(0,0,0,.45))";
       }
       if (hi) hi.style.minHeight = "0";
 
@@ -175,8 +174,7 @@ export default function SiteHeader({ home = false }: SiteHeaderProps) {
               marginLeft: "-6px",
               objectFit: "contain",
               objectPosition: "left center",
-              filter: home && !solid ? "drop-shadow(0 8px 18px rgba(0,0,0,.45))" : "none",
-              transition: "height .3s ease,filter .3s ease",
+              transition: "height .3s ease",
               boxSizing: "border-box",
             }}
           />
@@ -197,15 +195,12 @@ export default function SiteHeader({ home = false }: SiteHeaderProps) {
           </nav>
 
           <a
-            href="mailto:sjyouthsports@gmail.com"
+            href={link("contact")}
             className="site-header-cta"
+            onClick={() => setMenuOpen(false)}
           >
             <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 6-10 7L2 6" />
-              </svg>
-              <span className="site-header-cta-label">sjyouthsports@gmail.com</span>
+              <span className="site-header-cta-label">Donate Now</span>
             </span>
           </a>
 
@@ -244,6 +239,9 @@ export default function SiteHeader({ home = false }: SiteHeaderProps) {
               {item.label}
             </a>
           ))}
+          <a href={link("contact")} onClick={() => setMenuOpen(false)}>
+            DONATE NOW
+          </a>
         </nav>
       </div>
     </header>

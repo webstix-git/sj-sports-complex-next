@@ -112,6 +112,7 @@ function ScoreboardCount({
 export default function HomePage() {
   const [sent, setSent] = useState(false);
   const [lightbox, setLightbox] = useState<{ items: { src: string; alt: string }[]; index: number } | null>(null);
+  const [galleryCategory, setGalleryCategory] = useState<"park" | "photos">("park");
   const heroBgRef = useRef<HTMLDivElement>(null);
 
   const mission = [
@@ -120,6 +121,39 @@ export default function HomePage() {
     { n: "3", h: "Fields coaches want to use", t: "Good, dependable practice space makes volunteering an easier yes." },
     { n: "4", h: "Designed for athletes with disabilities", t: "Accessible fields and dugouts, planned in from the very first drawing." },
     { n: "5", h: "A park that belongs to St. Joseph", t: "Welcoming to everyone, and shaped by the people who live here." },
+  ];
+
+  const planImages = [
+    {
+      src: "/images/brochure/plan-plaza.jpg",
+      alt: "Rendering of the Hanson Family Sports Park plaza, playground, and splash pad",
+    },
+    {
+      src: "/images/brochure/plan-field.jpg",
+      alt: "Rendering of a rocket football field at Hanson Family Sports Park",
+    },
+    {
+      src: "/images/brochure/plan-site.jpg",
+      alt: "Aerial site plan for Hanson Family Sports Park",
+    },
+  ];
+
+  const campaignImpact = [
+    {
+      n: "1",
+      h: "More young people get to play",
+      t: "By expanding access to high-quality athletic facilities, the park will ensure that more young people have the opportunity to participate in organized sports and experience the lessons of teamwork, discipline, and leadership.",
+    },
+    {
+      n: "2",
+      h: "A place for every ability",
+      t: "Beyond youth athletics, the park will serve as a gathering place where families connect and neighbors build community. Its accessible design, including a Miracle League field, will ensure children of all abilities can play and belong.",
+    },
+    {
+      n: "3",
+      h: "A stronger St. Joseph",
+      t: "The complex will also attract regional tournaments and visitors, generating economic activity for local businesses while enhancing St. Joseph’s reputation as a vibrant, family-focused destination and a community committed to investing in its future.",
+    },
   ];
 
   const parkStats = [
@@ -163,25 +197,64 @@ export default function HomePage() {
     },
   ];
 
-  const board = [
-    { no: "1", i: "NS", n: "Nicole Schmitt", r: "President" },
-    { no: "2", i: "RC", n: "Ryan Cheevers", r: "Vice President" },
-    { no: "3", i: "NF", n: "Nanci Fenrick", r: "Secretary / Treasurer" },
-    { no: "4", i: "PK", n: "Paul Knapp", r: "Community Outreach" },
-    { no: "5", i: "MF", n: "Michael Fernandez", r: "Fundraising Director" },
-    { no: "6", i: "SC", n: "Scott Crawford", r: "" },
-    { no: "7", i: "JC", n: "Jennifer Cole", r: "" },
-    { no: "8", i: "JA", n: "Joey Andrews", r: "" },
-    { no: "9", i: "HB", n: "Hilda Banyon", r: "" },
-    { no: "10", i: "MS", n: "Marcy Simpson", r: "" },
-    { no: "11", i: "MS", n: "Marla Schneider", r: "" },
-    { no: "12", i: "GE", n: "Grayson Ege", r: "" },
-    { no: "13", i: "AK", n: "Allie Knapp", r: "" },
-    { no: "14", i: "AB", n: "Angela Bell", r: "" },
-    { no: "15", i: "KZ", n: "Kellie Zehm", r: "" },
-    { no: "16", i: "MT", n: "Michelle Taylor", r: "" },
-    { no: "17", i: "JB", n: "James Barber", r: "" },
-    { no: "18", i: "DV", n: "DJ Vermilyer", r: "" },
+  const campaignTeam = [
+    { i: "NS", n: "Nicole Schmitt", r: "Board Chair" },
+    { i: "PK", n: "Paul Knapp", r: "Campaign Chair" },
+    { i: "MF", n: "Michael Fernandez", r: "Campaign Chair" },
+    { i: "SC", n: "Scott Crawford", r: "Cabinet Member" },
+    { i: "JC", n: "Jennifer Cole", r: "Cabinet Member" },
+    { i: "JA", n: "Joey Andrews", r: "Cabinet Member" },
+    { i: "HB", n: "Hilda Banyon", r: "Cabinet Member" },
+    { i: "MS", n: "Marcy Simpson", r: "Cabinet Member" },
+    { i: "ML", n: "Marla Schneider", r: "Cabinet Member" },
+    { i: "GE", n: "Grayson Ege", r: "Cabinet Member" },
+    { i: "AK", n: "Allie Knapp", r: "Cabinet Member" },
+    { i: "AB", n: "Angela Bell", r: "Cabinet Member" },
+    { i: "KZ", n: "Kellie Zehm", r: "Cabinet Member" },
+    { i: "MT", n: "Michelle Taylor", r: "Cabinet Member" },
+    { i: "JB", n: "James Barber", r: "Cabinet Member" },
+    { i: "DV", n: "DJ Vermilyer", r: "Cabinet Member" },
+    { i: "RC", n: "Ryan Cheevers", r: "Marketing Director" },
+    { i: "SS", n: "Sydney Schroeder", r: "Campaign Coordinator" },
+  ];
+
+  const faqs = [
+    {
+      q: "What is St. Joseph Youth Sports Foundation?",
+      a: "A 501(c)(3) nonprofit founded in 2021 to plan, fundraise for, and build a public youth sports park in St. Joseph Charter Township, Michigan.",
+    },
+    {
+      q: "Where is the park?",
+      a: "Planned for the corner of Maiden Lane & Hollywood Road in St. Joseph Charter Township, MI. Mailing address: 1816 Nash Dr., St. Joseph, MI 49085.",
+    },
+    {
+      q: "What sports will the park support?",
+      a: "Rocket Football, Flag Football, Baseball, and Softball for ages 5 to 18 and every skill level. One of the two softball fields will be a designated Miracle League field with composite turf for wheelchair accessibility.",
+    },
+    {
+      q: "What is being built?",
+      a: "Nearly 40 acres with 9 athletic fields (including a Miracle League field), locker rooms, medical room, indoor batting cages, concessions, an accessible playground and splash pad, a 1.5-mile walking and fitness trail, a pavilion, and parking.",
+    },
+    {
+      q: "Is the park accessible?",
+      a: "Yes. Accessible fields and dugouts are designed in from the first drawings, including a Miracle League field with special composite turf for wheelchair accessibility. When SJYSF started, there was no accessible field or dugout within 55 miles of the community.",
+    },
+    {
+      q: "Who maintains the park when it is finished?",
+      a: "St. Joseph Charter Township will maintain it as a public park. SJYSF will continue to oversee it and raise funds for future improvements.",
+    },
+    {
+      q: "What is the Build. Play. Belong. campaign raising?",
+      a: "Phase One total cost is $4,460,000. After the $1,570,000 land donation and $381,668 already raised, the remaining need is $2,508,332, including a $1,500,000 township land acquisition grant and a $1,008,332 community campaign.",
+    },
+    {
+      q: "How do I contact the Foundation?",
+      a: "Call 269-414-6048, email sjyouthsports@gmail.com, message Facebook or Instagram, or use the contact form on this website.",
+    },
+    {
+      q: "Who is on the campaign team?",
+      a: "Nicole Schmitt (Board Chair); Paul Knapp and Michael Fernandez (Campaign Chairs); cabinet members Scott Crawford, Jennifer Cole, Joey Andrews, Hilda Banyon, Marcy Simpson, Marla Schneider, Grayson Ege, Allie Knapp, Angela Bell, Kellie Zehm, Michelle Taylor, James Barber, and DJ Vermilyer; Ryan Cheevers (Marketing Director); and Sydney Schroeder (Campaign Coordinator).",
+    },
   ];
 
   const notSent = !sent;
@@ -196,7 +269,17 @@ export default function HomePage() {
     { src: "/images/img-3.jpg", alt: "Aerial rendering of the baseball and softball fields" },
   ];
 
-  const galleryItems = [
+  const parkGalleryItems = [
+    { src: "/images/brochure/plan-site.jpg", alt: "Aerial site plan rendering of Hanson Family Sports Park" },
+    { src: "/images/brochure/plan-plaza.jpg", alt: "Rendering of the park plaza, playground, and splash pad" },
+    { src: "/images/brochure/plan-field.jpg", alt: "Rendering of a rocket football field at the park" },
+    { src: "/images/img-1.jpg", alt: "Rendering of the rocket football field and park amenities" },
+    { src: "/images/img-3.jpg", alt: "Aerial rendering of the baseball and softball fields" },
+    { src: "/images/gallery/gallery-09.jpg", alt: "Night rendering of Hanson Family Sports Park" },
+    { src: "/images/img-4.jpg", alt: "Night aerial rendering of the full sports complex" },
+  ];
+
+  const photoGalleryItems = [
     { src: "/images/gallery/gallery-01.jpg", alt: "SJ Bears cornhole boards on the grass" },
     { src: "/images/gallery/gallery-02.jpg", alt: "Community members with a cornhole board" },
     { src: "/images/gallery/gallery-03.jpg", alt: "SJ Bears tailgate gear and cooler setup" },
@@ -205,7 +288,6 @@ export default function HomePage() {
     { src: "/images/gallery/gallery-06.jpg", alt: "Kids in action during a flag football game" },
     { src: "/images/gallery/gallery-07.jpg", alt: "Players reaching for a pass on the field" },
     { src: "/images/gallery/gallery-08.jpg", alt: "Softball player connecting at the plate" },
-    { src: "/images/gallery/gallery-09.jpg", alt: "Night rendering of the youth sports park" },
     { src: "/images/gallery/gallery-10.jpg", alt: "Baseball team celebrating around a championship trophy" },
     { src: "/images/gallery/gallery-11.jpg", alt: "Young Bears player holding a helmet at Michigan Stadium" },
     { src: "/images/gallery/gallery-12.jpg", alt: "Flag football catch under a blue sky" },
@@ -219,6 +301,8 @@ export default function HomePage() {
     { src: "/images/gallery/gallery-20.jpg", alt: "Saint Joseph baseball team in yellow jerseys" },
     { src: "/images/gallery/gallery-21.jpg", alt: "Blues baseball team with Great Lakes Championships banner" },
   ];
+
+  const galleryItems = galleryCategory === "park" ? parkGalleryItems : photoGalleryItems;
   const galleryLightbox = galleryItems;
 
   const openLightbox = (items: { src: string; alt: string }[], index: number) => {
@@ -382,7 +466,7 @@ A place for St. Joseph kids to play, grow, and thrive.`}
               }}
             >
               <a
-                href="#park"
+                href="#vision"
                 style={{
                   display: 'inline-block',
                   background: '#E7BA22',
@@ -406,35 +490,236 @@ A place for St. Joseph kids to play, grow, and thrive.`}
           <div className="sj-hero-spacer" style={{ height: 'clamp(56px,8vh,96px)' }} />
         </div>
       </section>
-      <section id="vision" data-screen-label="Vision" className="sj-section-pad sj-section-y" style={{position: 'relative', maxWidth: '1280px', margin: '0 auto', padding: '110px 28px'}}>
-        <div style={{display: 'block'}}>
-          <div style={{position: 'relative', maxWidth: '820px'}}>
-            <div style={{position: 'relative', fontSize: '12px', fontWeight: '900', letterSpacing: '.22em', textTransform: 'uppercase', color: '#00214D', display: 'flex', alignItems: 'center', gap: '12px'}}>
+
+      <section
+        id="vision"
+        data-screen-label="Vision"
+        className="sj-section-y sj-campaign"
+        style={{ position: "relative", color: "#1A1F21" }}
+      >
+        <div className="sj-section-pad" style={{ maxWidth: "1280px", margin: "0 auto", padding: "110px 28px 0" }}>
+          <div style={{ fontSize: "12px", fontWeight: 900, letterSpacing: ".22em", textTransform: "uppercase", color: "#00214D", display: "flex", alignItems: "center", gap: "12px" }}>
+            Vision
+          </div>
+
+          <div className="sj-campaign-grid">
+            <div className="sj-campaign-copy">
+              <div className="sj-campaign-intro">
+                <h2 style={{ fontWeight: 900, fontStyle: "italic", textTransform: "uppercase", fontSize: "clamp(32px,4.6vw,56px)", lineHeight: "calc(1em + 10px)", letterSpacing: "-.02em", margin: 0, color: "#00214D" }}>
+                  Building a home
+                  <br />
+                  for youth sports.
+                </h2>
+                <p style={{ fontSize: "17px", lineHeight: "calc(1em + 10px)", margin: "20px 0 0", maxWidth: "720px", textWrap: "pretty" }}>
+                  The St. Joseph Youth Sports Foundation was born out of a simple realization: our community’s youth programs were outgrowing the spaces available to them. Families faced overcrowded parking, inconsistent practice schedules, and limited access to quality facilities. Even more concerning, there were no fully accessible fields within 55 miles for children with disabilities.
+                </p>
+                <p style={{ fontSize: "17px", lineHeight: "calc(1em + 10px)", margin: "14px 0 0", maxWidth: "720px", textWrap: "pretty" }}>
+                  In 2021, we established the Foundation as a 501(c)(3) nonprofit dedicated to creating a solution: a state-of-the-art, inclusive sports complex designed for all families. Our vision includes football, baseball, and softball fields, indoor batting cages, and community spaces, all built with accessibility at the forefront.
+                </p>
+                <p style={{ fontSize: "17px", lineHeight: "calc(1em + 10px)", margin: "14px 0 0", maxWidth: "720px", textWrap: "pretty" }}>
+                  At the heart of this project is our mission: every child deserves the opportunity to play. By expanding field space, keeping costs affordable, and creating a welcoming environment, we aim to remove barriers and ensure no child is left on the sidelines.
+                </p>
+              </div>
+
+              <h3 style={{ margin: "36px 0 0", fontWeight: 900, fontStyle: "italic", textTransform: "uppercase", fontSize: "clamp(22px,2.4vw,30px)", lineHeight: "calc(1em + 8px)", color: "#00214D" }}>
+                The budget
+              </h3>
+
+              <div className="sj-campaign-budget" aria-label="Campaign budget summary">
+                <div>
+                  <span>Phase One Total Cost</span>
+                  <strong>$4,460,000</strong>
+                </div>
+                <div>
+                  <span>Minus: Land Donation</span>
+                  <strong>$1,570,000</strong>
+                </div>
+                <div>
+                  <span>Minus: Gifts Raised to Date</span>
+                  <strong>$381,668</strong>
+                </div>
+                <div className="is-total">
+                  <span>Total</span>
+                  <strong>$2,508,332</strong>
+                </div>
+                <div>
+                  <span>Township Land Acquisition Grant</span>
+                  <strong>$1,500,000</strong>
+                </div>
+                <div>
+                  <span>Community Campaign</span>
+                  <strong>$1,008,332</strong>
+                </div>
+              </div>
+
+              <div className="sj-campaign-actions">
+                <a
+                  href="#contact"
+                  style={{
+                    display: "inline-block",
+                    background: "#E7BA22",
+                    color: "#00214D",
+                    padding: "16px 30px",
+                    transform: "skewX(-12deg)",
+                    borderRadius: "10px",
+                    fontWeight: 900,
+                    fontSize: "14px",
+                    letterSpacing: ".08em",
+                    textTransform: "uppercase",
+                  }}
+                  data-hover='{"background": "#00214D", "color": "#E7BA22"}'
+                >
+                  <span style={{ display: "inline-block", transform: "skewX(12deg)" }}>Donate Now</span>
+                </a>
+                <a
+                  href="#park"
+                  style={{
+                    display: "inline-block",
+                    border: "2px solid #00214D",
+                    color: "#00214D",
+                    padding: "14px 26px",
+                    transform: "skewX(-12deg)",
+                    borderRadius: "10px",
+                    fontWeight: 900,
+                    fontSize: "14px",
+                    letterSpacing: ".08em",
+                    textTransform: "uppercase",
+                  }}
+                  data-hover='{"background": "#00214D", "color": "#E7BA22", "borderColor": "#00214D"}'
+                >
+                  <span style={{ display: "inline-block", transform: "skewX(12deg)" }}>See the Plan</span>
+                </a>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="sj-campaign-feature"
+              onClick={() => openLightbox(planImages, 2)}
+              aria-label="View larger aerial site plan for Hanson Family Sports Park"
+            >
+              <img src={planImages[2].src} alt={planImages[2].alt} />
+              <span>Pictures of the plan</span>
+            </button>
+          </div>
+
+          <div className="sj-campaign-plans">
+            {planImages.map((img, idx) => (
+              <button
+                key={img.src}
+                type="button"
+                className="sj-campaign-plan"
+                onClick={() => openLightbox(planImages, idx)}
+                aria-label={`View larger: ${img.alt}`}
+              >
+                <img src={img.src} alt={img.alt} />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="sj-campaign-impact">
+          <div className="sj-section-pad" style={{ maxWidth: "1280px", margin: "0 auto", padding: "96px 28px" }}>
+            <div style={{ fontSize: "12px", fontWeight: 900, letterSpacing: ".22em", textTransform: "uppercase", color: "#00214D", display: "flex", alignItems: "center", gap: "12px" }}>
+              Build. Play. Belong.
+            </div>
+            <div className="sj-campaign-impact-grid">
+              <div style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
+                <h3 style={{ fontWeight: 900, fontStyle: "italic", textTransform: "uppercase", fontSize: "clamp(32px,4.6vw,56px)", lineHeight: "calc(1em + 10px)", letterSpacing: "-.02em", margin: 0, color: "#00214D" }}>
+                  The Impact
+                </h3>
+                <p style={{ fontSize: "17px", lineHeight: "calc(1em + 10px)", margin: "20px 0 0", maxWidth: "720px", textWrap: "pretty" }}>
+                  The Hanson Family Sports Park will create lasting benefits for children, families, and the entire St. Joseph community.
+                </p>
+                <div style={{ display: "flex", flexDirection: "column", marginTop: "36px" }}>
+                  {campaignImpact.map((item, idx) => (
+                    <div
+                      key={item.h}
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: "52px minmax(0,1fr)",
+                        gap: "18px",
+                        padding: idx === 0 ? "0 0 20px" : "20px 0",
+                        borderBottom: "1px solid #C9CED6",
+                        alignItems: "start",
+                      }}
+                    >
+                      <span style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#00214D", color: "#E7BA22", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontStyle: "italic", fontSize: "18px", lineHeight: 1, marginTop: "2px" }}>
+                        {item.n}
+                      </span>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                        <h4 style={{ margin: 0, fontWeight: 900, fontStyle: "italic", textTransform: "uppercase", fontSize: "19px", lineHeight: "calc(1em + 10px)", color: "#00214D" }}>
+                          {item.h}
+                        </h4>
+                        <p style={{ margin: 0, fontSize: "16px", lineHeight: "calc(1em + 10px)", textWrap: "pretty" }}>
+                          {item.t}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                  <a
+                    href="#contact"
+                    style={{
+                      display: "inline-block",
+                      alignSelf: "start",
+                      marginTop: "28px",
+                      background: "#E7BA22",
+                      color: "#00214D",
+                      padding: "16px 30px",
+                      transform: "skewX(-12deg)",
+                      borderRadius: "10px",
+                      fontWeight: 900,
+                      fontSize: "14px",
+                      letterSpacing: ".08em",
+                      textTransform: "uppercase",
+                    }}
+                    data-hover='{"background": "#00214D", "color": "#E7BA22"}'
+                  >
+                    <span style={{ display: "inline-block", transform: "skewX(12deg)" }}>Donate Now</span>
+                  </a>
+                </div>
+              </div>
+              <div style={{ position: "relative", aspectRatio: "4/5", borderRadius: "18px", overflow: "hidden", borderBottom: "6px solid #E7BA22", boxShadow: "16px 16px 0 #00214D" }}>
+                <img
+                  src="/images/brochure/team-huddle.jpg"
+                  alt="Bears Elite youth football team huddling with their coach"
+                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", display: "block" }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" data-screen-label="About" className="sj-section-pad sj-section-y" hidden style={{ position: "relative", maxWidth: "1280px", margin: "0 auto", padding: "110px 28px" }}>
+        <div style={{ display: "block" }}>
+          <div style={{ position: "relative", maxWidth: "820px" }}>
+            <div style={{ position: "relative", fontSize: "12px", fontWeight: "900", letterSpacing: ".22em", textTransform: "uppercase", color: "#00214D", display: "flex", alignItems: "center", gap: "12px" }}>
               About the Foundation
             </div>
-            <h2 style={{position: 'relative', fontWeight: '900', fontStyle: 'italic', textTransform: 'uppercase', fontSize: 'clamp(32px,4.6vw,64px)', lineHeight: 'calc(1em + 10px)', letterSpacing: '-.02em', margin: '16px 0 0', color: '#00214D'}}>
+            <h2 style={{ position: "relative", fontWeight: "900", fontStyle: "italic", textTransform: "uppercase", fontSize: "clamp(32px,4.6vw,64px)", lineHeight: "calc(1em + 10px)", letterSpacing: "-.02em", margin: "16px 0 0", color: "#00214D" }}>
               Building a home
               <br />
               for youth sports.
             </h2>
-            <p style={{fontSize: '19px', lineHeight: 'calc(1em + 10px)', margin: '20px 0 0', maxWidth: '620px', textWrap: 'pretty'}}>
+            <p style={{ fontSize: "19px", lineHeight: "calc(1em + 10px)", margin: "20px 0 0", maxWidth: "620px", textWrap: "pretty" }}>
               St. Joseph Youth Sports Foundation is working toward a simple promise: a family’s budget or a child’s physical ability should never decide who gets to play.
             </p>
           </div>
         </div>
-        <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,440px),1fr))', gap: '56px', marginTop: '64px', alignItems: 'start'}}>
-          <div style={{display: 'flex', flexDirection: 'column'}}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,440px),1fr))", gap: "56px", marginTop: "64px", alignItems: "start" }}>
+          <div style={{ display: "flex", flexDirection: "column" }}>
             {mission.map((m, mIdx) => (
               <React.Fragment key={mIdx}>
-                <div style={{display: 'grid', gridTemplateColumns: '52px minmax(0,1fr)', gap: '18px', padding: mIdx === 0 ? '0 0 20px' : '20px 0', borderBottom: '1px solid #D4D0C4', alignItems: 'start'}}>
-                  <span style={{width: '44px', height: '44px', borderRadius: '50%', background: '#00214D', color: '#E7BA22', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontStyle: 'italic', fontSize: '18px', lineHeight: '1', marginTop: '2px'}}>
+                <div style={{ display: "grid", gridTemplateColumns: "52px minmax(0,1fr)", gap: "18px", padding: mIdx === 0 ? "0 0 20px" : "20px 0", borderBottom: "1px solid #D4D0C4", alignItems: "start" }}>
+                  <span style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#00214D", color: "#E7BA22", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "900", fontStyle: "italic", fontSize: "18px", lineHeight: "1", marginTop: "2px" }}>
                     {m.n}
                   </span>
-                  <div style={{display: 'flex', flexDirection: 'column', gap: '4px'}}>
-                    <h3 style={{margin: '0', fontWeight: '900', fontStyle: 'italic', textTransform: 'uppercase', fontSize: '19px', lineHeight: 'calc(1em + 10px)', color: '#00214D'}}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                    <h3 style={{ margin: "0", fontWeight: "900", fontStyle: "italic", textTransform: "uppercase", fontSize: "19px", lineHeight: "calc(1em + 10px)", color: "#00214D" }}>
                       {m.h}
                     </h3>
-                    <p style={{margin: '0', fontSize: '16px', lineHeight: 'calc(1em + 10px)', textWrap: 'pretty'}}>
+                    <p style={{ margin: "0", fontSize: "16px", lineHeight: "calc(1em + 10px)", textWrap: "pretty" }}>
                       {m.t}
                     </p>
                   </div>
@@ -444,28 +729,28 @@ A place for St. Joseph kids to play, grow, and thrive.`}
             <a
               href="#park"
               style={{
-                display: 'inline-block',
-                alignSelf: 'start',
-                marginTop: '28px',
-                background: '#E7BA22',
-                color: '#00214D',
-                padding: '16px 30px',
-                transform: 'skewX(-12deg)',
-                borderRadius: '10px',
+                display: "inline-block",
+                alignSelf: "start",
+                marginTop: "28px",
+                background: "#E7BA22",
+                color: "#00214D",
+                padding: "16px 30px",
+                transform: "skewX(-12deg)",
+                borderRadius: "10px",
                 fontWeight: 900,
-                fontSize: '14px',
-                letterSpacing: '.08em',
-                textTransform: 'uppercase',
+                fontSize: "14px",
+                letterSpacing: ".08em",
+                textTransform: "uppercase",
               }}
               data-hover='{"background": "#00214D", "color": "#E7BA22"}'
             >
-              <span style={{ display: 'inline-block', transform: 'skewX(12deg)' }}>
+              <span style={{ display: "inline-block", transform: "skewX(12deg)" }}>
                 See the Plan
               </span>
             </a>
           </div>
-          <div style={{position: 'relative', aspectRatio: '4/5', borderRadius: '18px', overflow: 'hidden', borderBottom: '6px solid #E7BA22', boxShadow: '16px 16px 0 #00214D'}}>
-            <img src="/images/img-about.jpg" alt="Kids playing flag football" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }} />
+          <div style={{ position: "relative", aspectRatio: "4/5", borderRadius: "18px", overflow: "hidden", borderBottom: "6px solid #E7BA22", boxShadow: "16px 16px 0 #00214D" }}>
+            <img src="/images/img-about.jpg" alt="Kids playing flag football" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} />
           </div>
         </div>
       </section>
@@ -489,10 +774,21 @@ A place for St. Joseph kids to play, grow, and thrive.`}
               Our Story
             </div>
             <h2 style={{fontWeight: '900', fontStyle: 'italic', textTransform: 'uppercase', fontSize: 'clamp(34px,4vw,54px)', lineHeight: 'calc(1em + 10px)', letterSpacing: '-.02em', margin: '16px 0 36px'}}>
-              It started in
+              Where It All
               <br />
-              the parking lot.
+              Began.
             </h2>
+            <div className="sj-story-video">
+              <iframe
+                src="https://www.youtube.com/embed/M_XnO_lXDUs?rel=0&modestbranding=1"
+                title="Fly-over video of the park"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+              <span className="sj-story-video-label">Fly-over video</span>
+            </div>
             {[
               {
                 label: 'The problem',
@@ -593,17 +889,17 @@ A place for St. Joseph kids to play, grow, and thrive.`}
             ))}
           </div>
         </div>
-        <div style={{position: 'relative', background: '#F3F1EA', color: '#1A1F21', padding: '80px 0', overflow: 'hidden'}}>
+        <div className="sj-team-band" style={{position: 'relative', color: '#1A1F21', padding: '80px 0', overflow: 'hidden'}}>
           <div className="sj-section-pad" style={{position: 'relative', zIndex: 1, maxWidth: '1280px', margin: '0 auto', padding: '0 28px'}}>
             <div style={{maxWidth: '560px'}}>
               <div style={{fontSize: '12px', fontWeight: '900', letterSpacing: '.22em', textTransform: 'uppercase', color: '#00214D'}}>
-                Leadership
+                Build. Play. Belong.
               </div>
               <h3 style={{margin: '14px 0 0', fontWeight: '900', fontStyle: 'italic', textTransform: 'uppercase', fontSize: 'clamp(30px,3.4vw,46px)', lineHeight: 'calc(1em + 10px)', letterSpacing: '-.02em', color: '#00214D'}}>
-                Meet the board
+                Campaign Team
               </h3>
               <p style={{margin: '16px 0 0', fontSize: '17px', lineHeight: 'calc(1em + 10px)', maxWidth: '480px'}}>
-                Our volunteer board leads the planning, fundraising and construction of the park. Have a question for the board? Reach us here.
+                Board chair, campaign chairs, cabinet members, and campaign staff leading the Build. Play. Belong. effort. Have a question for the team? Reach us here.
               </p>
               <div style={{display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '20px'}}>
                 <a href="tel:2694146048" style={{display: 'inline-flex', alignItems: 'center', gap: '12px', fontSize: '16px', fontWeight: '800', color: '#00214D', width: 'fit-content'}} data-hover='{"color": "#1A1F21"}'>
@@ -627,14 +923,14 @@ A place for St. Joseph kids to play, grow, and thrive.`}
             </div>
 
             <div className="sj-team-grid">
-              {board.map((b) => (
+              {campaignTeam.map((b) => (
                 <article key={b.n} className="sj-team-member">
                   <div className="sj-team-photo" aria-hidden="true">
                     <span>{b.i}</span>
                   </div>
                   <div className="sj-team-meta">
                     <h4>{b.n}</h4>
-                    {b.r ? <p>{b.r}</p> : null}
+                    <p>{b.r}</p>
                   </div>
                 </article>
               ))}
@@ -642,7 +938,7 @@ A place for St. Joseph kids to play, grow, and thrive.`}
           </div>
         </div>
       </section>
-      <section id="miracle" data-screen-label="Miracle League" className="sj-section-y sj-miracle" style={{position: 'relative', background: '#F3F1EA', color: '#00214D', padding: '100px 0', borderTop: '6px solid #E7BA22', overflow: 'hidden'}}>
+      <section id="miracle" data-screen-label="Miracle League" className="sj-section-y sj-miracle" style={{position: 'relative', color: '#00214D', padding: '100px 0', borderTop: '6px solid #E7BA22', overflow: 'hidden'}}>
         <div className="sj-section-pad" style={{position: 'relative', zIndex: 1, maxWidth: '1280px', margin: '0 auto', padding: '0 28px'}}>
           <div className="sj-miracle-layout">
             <div className="sj-miracle-copy">
@@ -796,7 +1092,7 @@ A place for St. Joseph kids to play, grow, and thrive.`}
           </div>
         </div>
       </section>
-      <section id="gallery" data-screen-label="Photo & Video Gallery" className="sj-section-y" style={{background: '#00214D', color: '#fff', padding: '100px 0'}}>
+      <section id="gallery" data-screen-label="Gallery" className="sj-section-y" style={{background: '#00214D', color: '#fff', padding: '100px 0'}}>
         <div className="sj-section-pad" style={{maxWidth: '1280px', margin: '0 auto', padding: '0 28px'}}>
           <div>
             <div style={{fontSize: '12px', fontWeight: '900', letterSpacing: '.22em', textTransform: 'uppercase', color: '#E7BA22', display: 'flex', alignItems: 'center', gap: '12px'}}>
@@ -808,33 +1104,31 @@ A place for St. Joseph kids to play, grow, and thrive.`}
                 sidelines
               </span>
             </h2>
-            <p style={{margin: '14px 0 0', maxWidth: '520px', fontSize: '16px', lineHeight: 'calc(1em + 10px)', color: '#D9E1EE'}}>
-              Follow along for more game-day photos, highlights, and community moments.
+            <p style={{margin: '14px 0 0', maxWidth: '560px', fontSize: '16px', lineHeight: 'calc(1em + 10px)', color: '#D9E1EE'}}>
+              Park renderings of the plan, plus photos from our community and game days.
             </p>
-            <div style={{display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '22px'}}>
-              <a href="https://www.instagram.com/sjyouthsports/" target="_blank" rel="noopener noreferrer" style={{display: 'inline-flex', alignItems: 'center', gap: '10px', background: '#E7BA22', color: '#00214D', padding: '14px 26px', transform: 'skewX(-12deg)', borderRadius: '10px', fontWeight: '900', fontSize: '13px', letterSpacing: '.08em', textTransform: 'uppercase', overflow: 'visible'}} data-hover='{"background": "#fff", "color": "#00214D"}'>
-                <span style={{display: 'inline-flex', alignItems: 'center', gap: '10px', transform: 'skewX(12deg)', overflow: 'visible'}}>
-                  <span style={{width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, overflow: 'visible', lineHeight: 0}}>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display: 'block', overflow: 'visible'}}>
-                      <rect x="3" y="3" width="18" height="18" rx="5" />
-                      <circle cx="12" cy="12" r="4" />
-                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                    </svg>
-                  </span>
-                  Instagram
-                </span>
-              </a>
-              <a href="https://www.facebook.com/SJYouthSports/" target="_blank" rel="noopener noreferrer" style={{display: 'inline-flex', alignItems: 'center', gap: '10px', border: '2px solid #fff', color: '#fff', padding: '14px 22px', transform: 'skewX(-12deg)', borderRadius: '10px', fontWeight: '900', fontSize: '13px', letterSpacing: '.08em', textTransform: 'uppercase'}} data-hover='{"background": "#E7BA22", "borderColor": "#E7BA22", "color": "#00214D"}'>
-                <span style={{display: 'inline-flex', alignItems: 'center', gap: '10px', transform: 'skewX(12deg)'}}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M14 13.5h2.5l1-4H14v-2.3c0-1.1.3-1.9 2-1.9h1.7V1.5C17.1 1.4 15.8 1 14.3 1 11.1 1 9 3 9 6.4V9.5H6.5v4H9V23h5v-9.5z" />
-                  </svg>
-                  Facebook
-                </span>
-              </a>
+            <div className="sj-gallery-tabs" role="tablist" aria-label="Gallery categories">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={galleryCategory === "park"}
+                className={`sj-gallery-tab${galleryCategory === "park" ? " is-active" : ""}`}
+                onClick={() => setGalleryCategory("park")}
+              >
+                <span style={{ display: "inline-block", transform: "skewX(12deg)" }}>Park</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={galleryCategory === "photos"}
+                className={`sj-gallery-tab${galleryCategory === "photos" ? " is-active" : ""}`}
+                onClick={() => setGalleryCategory("photos")}
+              >
+                <span style={{ display: "inline-block", transform: "skewX(12deg)" }}>Gallery</span>
+              </button>
             </div>
           </div>
-          <div className="sj-gallery-grid">
+          <div className="sj-gallery-grid" role="tabpanel">
             {galleryItems.map((g, gIdx) => (
               <button
                 key={g.src}
@@ -979,6 +1273,28 @@ A place for St. Joseph kids to play, grow, and thrive.`}
           </div>
         </div>
       </section>
+      <section id="faq" data-screen-label="FAQ" className="sj-section-y" style={{ color: "#1A1F21", padding: "110px 0" }}>
+        <div className="sj-section-pad" style={{ maxWidth: "920px", margin: "0 auto", padding: "0 28px" }}>
+          <div style={{ fontSize: "12px", fontWeight: 900, letterSpacing: ".22em", textTransform: "uppercase", color: "#00214D" }}>
+            FAQ
+          </div>
+          <h2 style={{ fontWeight: 900, fontStyle: "italic", textTransform: "uppercase", fontSize: "clamp(34px,4vw,54px)", lineHeight: "calc(1em + 10px)", letterSpacing: "-.02em", margin: "16px 0 0", color: "#00214D" }}>
+            Common questions
+          </h2>
+          <p style={{ margin: "16px 0 0", fontSize: "17px", lineHeight: "calc(1em + 10px)", maxWidth: "620px" }}>
+            Straight answers about the Foundation, the park, and the Build. Play. Belong. campaign.
+          </p>
+          <div className="sj-faq-list">
+            {faqs.map((item) => (
+              <div key={item.q} className="sj-faq-item">
+                <h3>{item.q}</h3>
+                <p>{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="contact" data-screen-label="Contact" className="sj-section-y" style={{background: '#fff', padding: '110px 0'}}>
         <div className="sj-section-pad" style={{maxWidth: '1280px', margin: '0 auto', padding: '0 28px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,440px),1fr))', gap: '48px'}}>
           <div>
