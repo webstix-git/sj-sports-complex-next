@@ -26,9 +26,8 @@ function ScoreboardCount({
 export default function HomePage() {
   const [sent, setSent] = useState(false);
   const [lightbox, setLightbox] = useState<{ items: { src: string; alt: string }[]; index: number } | null>(null);
-  const [visionVideoInView, setVisionVideoInView] = useState(false);
+  const [visionPlaying, setVisionPlaying] = useState(false);
   const heroBgRef = useRef<HTMLDivElement>(null);
-  const visionVideoRef = useRef<HTMLDivElement>(null);
 
   const mission = [
     { n: "1", h: "Room for every player", t: "Local programs won’t have to cap sign-ups because they’ve run out of fields." },
@@ -240,23 +239,6 @@ export default function HomePage() {
       window.removeEventListener("keydown", onKey);
     };
   }, [lightbox]);
-
-  useEffect(() => {
-    const el = visionVideoRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
-          setVisionVideoInView(true);
-        }
-      },
-      { threshold: [0, 0.35, 0.6] }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     let raf = 0;
@@ -505,22 +487,26 @@ A place for kids to play, grow, and thrive.`}
               </div>
             </div>
 
-            <div
-              ref={visionVideoRef}
-              className={`sj-campaign-feature sj-campaign-video${visionVideoInView ? " is-playing" : ""}`}
-            >
-              {visionVideoInView ? (
+            <div className={`sj-campaign-feature sj-campaign-video${visionPlaying ? " is-playing" : ""}`}>
+              {visionPlaying ? (
                 <iframe
                   className="sj-campaign-video-el"
                   src="https://www.youtube.com/embed/M_XnO_lXDUs?autoplay=1&mute=1&loop=1&playlist=M_XnO_lXDUs&rel=0&modestbranding=1&playsinline=1"
                   title="SJYSF vision video"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
-                  loading="lazy"
                 />
               ) : (
                 <>
                   <img src={planFeatureImage.src} alt={planFeatureImage.alt} />
+                  <button
+                    type="button"
+                    className="sj-campaign-video-play"
+                    aria-label="Play SJYSF vision video"
+                    onClick={() => setVisionPlaying(true)}
+                  >
+                    <span className="sj-campaign-video-play-icon" aria-hidden="true" />
+                  </button>
                   <span>Watch the film</span>
                 </>
               )}
