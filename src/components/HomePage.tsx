@@ -1,6 +1,7 @@
 "use client";
 
 import React, { FormEvent, useEffect, useRef, useState } from "react";
+import InteractiveSitePlan from "@/components/InteractiveSitePlan";
 import SiteChrome from "@/components/SiteChrome";
 
 function ScoreboardCount({
@@ -10,101 +11,14 @@ function ScoreboardCount({
   value: number;
   size?: "lg" | "sm";
 }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState(0);
-  const [tick, setTick] = useState(false);
-  const rafRef = useRef(0);
-  const timeoutRef = useRef(0);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const stop = () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
-      rafRef.current = 0;
-      timeoutRef.current = 0;
-    };
-
-    const run = () => {
-      stop();
-      setDisplay(0);
-      setTick(false);
-
-      if (reduced || value <= 0) {
-        setDisplay(value);
-        return;
-      }
-
-      // Slow enough that each digit change reads clearly; replays on scroll-in.
-      const duration = Math.max(2200, value * 320);
-      const start = performance.now();
-      let last = -1;
-
-      const step = (now: number) => {
-        const t = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - t, 2.2);
-        const next = Math.round(eased * value);
-        if (next !== last) {
-          last = next;
-          setDisplay(next);
-          setTick(true);
-        }
-        if (t < 1) {
-          rafRef.current = requestAnimationFrame(step);
-        } else {
-          setDisplay(value);
-          rafRef.current = 0;
-        }
-      };
-
-      // Brief beat on 0 so the restart is noticeable when re-entering.
-      timeoutRef.current = window.setTimeout(() => {
-        rafRef.current = requestAnimationFrame(step);
-      }, 180);
-    };
-
-    const reset = () => {
-      stop();
-      setDisplay(0);
-      setTick(false);
-    };
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.some((e) => e.isIntersecting);
-        if (visible) run();
-        else reset();
-      },
-      { threshold: 0.4, rootMargin: "0px 0px -8% 0px" },
-    );
-    io.observe(el);
-    return () => {
-      stop();
-      io.disconnect();
-    };
-  }, [value]);
-
-  useEffect(() => {
-    if (!tick) return;
-    const id = window.setTimeout(() => setTick(false), 160);
-    return () => window.clearTimeout(id);
-  }, [tick]);
-
   const isLg = size === "lg";
 
   return (
     <span
-      ref={ref}
-      className={`sj-score-digit${tick ? " is-tick" : ""}${isLg ? " is-lg" : ""}`}
+      className={`sj-score-digit${isLg ? " is-lg" : ""}`}
       aria-label={String(value)}
     >
-      <span className="sj-score-digit-value">{display}</span>
+      <span className="sj-score-digit-value">{value}</span>
     </span>
   );
 }
@@ -112,8 +26,9 @@ function ScoreboardCount({
 export default function HomePage() {
   const [sent, setSent] = useState(false);
   const [lightbox, setLightbox] = useState<{ items: { src: string; alt: string }[]; index: number } | null>(null);
-  const [galleryCategory, setGalleryCategory] = useState<"park" | "photos">("park");
+  const [visionVideoInView, setVisionVideoInView] = useState(false);
   const heroBgRef = useRef<HTMLDivElement>(null);
+  const visionVideoRef = useRef<HTMLDivElement>(null);
 
   const mission = [
     { n: "1", h: "Room for every player", t: "Local programs won’t have to cap sign-ups because they’ve run out of fields." },
@@ -123,20 +38,27 @@ export default function HomePage() {
     { n: "5", h: "A park that belongs to St. Joseph", t: "Welcoming to everyone, and shaped by the people who live here." },
   ];
 
-  const planImages = [
-    {
-      src: "/images/brochure/plan-plaza.jpg",
-      alt: "Rendering of the Hanson Family Sports Park plaza, playground, and splash pad",
-    },
-    {
-      src: "/images/brochure/plan-field.jpg",
-      alt: "Rendering of a rocket football field at Hanson Family Sports Park",
-    },
-    {
-      src: "/images/brochure/plan-site.jpg",
-      alt: "Aerial site plan for Hanson Family Sports Park",
-    },
+  const planFeatureImage = {
+    src: "/images/brochure/plan-feature.jpg",
+    alt: "Labeled site plan of Hanson Family Sports Park with numbered amenities key",
+  };
+
+  const planGalleryImages = [
+    { src: "/images/brochure/renderings/rendering-10.jpg", alt: "Aerial rendering of the baseball and softball cloverleaf fields" },
+    { src: "/images/brochure/renderings/rendering-11.jpg", alt: "Aerial night rendering of the rocket football field and park" },
+    { src: "/images/brochure/renderings/rendering-12.jpg", alt: "Aerial rendering of Hanson Family Sports Park football field and ball fields" },
+    { src: "/images/brochure/renderings/rendering-13.jpg", alt: "Aerial rendering of football fields, baseball diamonds, and parking" },
+    { src: "/images/brochure/renderings/rendering-14.jpg", alt: "Rendering of the St. Joseph Sports Park field house entrance" },
+    { src: "/images/brochure/renderings/rendering-15.jpg", alt: "Rendering of the St. Joseph Sports Park building and plaza" },
+    { src: "/images/brochure/renderings/rendering-16.jpg", alt: "Aerial rendering of practice fields and the baseball complex" },
+    { src: "/images/brochure/renderings/rendering-17.jpg", alt: "Aerial rendering of the park plaza, playground, and splash pad" },
+    { src: "/images/brochure/renderings/rendering-18.jpg", alt: "Rendering of park pathways looking toward the ball fields" },
+    { src: "/images/brochure/renderings/rendering-20.jpg", alt: "Rendering of the concession and seating area near the ball fields" },
+    { src: "/images/brochure/renderings/rendering-21.jpg", alt: "Ground-level rendering of the rocket football field and park plaza" },
+    { src: "/images/brochure/renderings/rendering-22.jpg", alt: "Rendering of the sports park building from the parking lot" },
   ];
+
+  const planImages = [planFeatureImage, ...planGalleryImages];
 
   const campaignImpact = [
     {
@@ -166,7 +88,6 @@ export default function HomePage() {
   const featureGroups = [
     {
       title: "Fields",
-      sub: "9 total",
       items: [
         { q: "2", t: "Baseball Fields" },
         { q: "2", t: "Softball Fields*" },
@@ -177,7 +98,6 @@ export default function HomePage() {
     },
     {
       title: "Facilities",
-      sub: "Behind the scenes",
       items: [
         { t: "Locker Rooms" },
         { t: "Medical Room" },
@@ -187,7 +107,6 @@ export default function HomePage() {
     },
     {
       title: "Community",
-      sub: "For families",
       items: [
         { t: "Accessible Playground and Splash Pad" },
         { t: "1.5-Mile Walking and Fitness Trail" },
@@ -245,7 +164,7 @@ export default function HomePage() {
     },
     {
       q: "What is the Build. Play. Belong. campaign raising?",
-      a: "Phase One total cost is $4,460,000. After the $1,570,000 land donation and $381,668 already raised, the remaining need is $2,508,332, including a $1,500,000 township land acquisition grant and a $1,008,332 community campaign.",
+      a: "Phase One is a $4,460,000 project, and we're well on our way. A $1,570,000 land donation and $381,668 in gifts to date are already committed, and a $1,500,000 township land acquisition grant will cover most of what's left. That leaves $1,008,332 for our community campaign to raise.",
     },
     {
       q: "How do I contact the Foundation?",
@@ -269,17 +188,7 @@ export default function HomePage() {
     { src: "/images/img-3.jpg", alt: "Aerial rendering of the baseball and softball fields" },
   ];
 
-  const parkGalleryItems = [
-    { src: "/images/brochure/plan-site.jpg", alt: "Aerial site plan rendering of Hanson Family Sports Park" },
-    { src: "/images/brochure/plan-plaza.jpg", alt: "Rendering of the park plaza, playground, and splash pad" },
-    { src: "/images/brochure/plan-field.jpg", alt: "Rendering of a rocket football field at the park" },
-    { src: "/images/img-1.jpg", alt: "Rendering of the rocket football field and park amenities" },
-    { src: "/images/img-3.jpg", alt: "Aerial rendering of the baseball and softball fields" },
-    { src: "/images/gallery/gallery-09.jpg", alt: "Night rendering of Hanson Family Sports Park" },
-    { src: "/images/img-4.jpg", alt: "Night aerial rendering of the full sports complex" },
-  ];
-
-  const photoGalleryItems = [
+  const galleryItems = [
     { src: "/images/gallery/gallery-01.jpg", alt: "SJ Bears cornhole boards on the grass" },
     { src: "/images/gallery/gallery-02.jpg", alt: "Community members with a cornhole board" },
     { src: "/images/gallery/gallery-03.jpg", alt: "SJ Bears tailgate gear and cooler setup" },
@@ -302,7 +211,6 @@ export default function HomePage() {
     { src: "/images/gallery/gallery-21.jpg", alt: "Blues baseball team with Great Lakes Championships banner" },
   ];
 
-  const galleryItems = galleryCategory === "park" ? parkGalleryItems : photoGalleryItems;
   const galleryLightbox = galleryItems;
 
   const openLightbox = (items: { src: string; alt: string }[], index: number) => {
@@ -332,6 +240,23 @@ export default function HomePage() {
       window.removeEventListener("keydown", onKey);
     };
   }, [lightbox]);
+
+  useEffect(() => {
+    const el = visionVideoRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+          setVisionVideoInView(true);
+        }
+      },
+      { threshold: [0, 0.35, 0.6] }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     let raf = 0;
@@ -416,17 +341,6 @@ export default function HomePage() {
           }}
         >
           <div className="sj-hero-copy-inner">
-            <div
-              style={{
-                fontSize: '12px',
-                fontWeight: 900,
-                letterSpacing: '.18em',
-                textTransform: 'uppercase',
-                color: '#E7BA22',
-              }}
-            >
-              St. Joseph, Michigan
-            </div>
             <h1
               className="sj-hero-title"
               style={{
@@ -436,7 +350,7 @@ export default function HomePage() {
                 fontSize: 'clamp(38px,6.4vw,96px)',
                 lineHeight: 0.9,
                 letterSpacing: '-.035em',
-                margin: '26px 0 0',
+                margin: 0,
               }}
             >
               <span style={{ display: 'block' }}>Build.</span>
@@ -454,7 +368,7 @@ export default function HomePage() {
               }}
             >
               {`Bringing football, baseball, softball, and more together.
-A place for St. Joseph kids to play, grow, and thrive.`}
+A place for kids to play, grow, and thrive.`}
             </p>
             <div
               style={{
@@ -511,21 +425,19 @@ A place for St. Joseph kids to play, grow, and thrive.`}
                   for youth sports.
                 </h2>
                 <p style={{ fontSize: "17px", lineHeight: "calc(1em + 10px)", margin: "20px 0 0", maxWidth: "720px", textWrap: "pretty" }}>
-                  The St. Joseph Youth Sports Foundation was born out of a simple realization: our community’s youth programs were outgrowing the spaces available to them. Families faced overcrowded parking, inconsistent practice schedules, and limited access to quality facilities. Even more concerning, there were no fully accessible fields within 55 miles for children with disabilities.
+                  The St. Joseph Youth Sports Foundation was born out of a simple realization: our community’s youth sports programs are outgrowing the spaces available to them. Our families are facing overcrowded parking, inconsistent practice schedules, and limited access to quality facilities. Even more concerning, there are no fully accessible fields within 55 miles for children with disabilities.
                 </p>
                 <p style={{ fontSize: "17px", lineHeight: "calc(1em + 10px)", margin: "14px 0 0", maxWidth: "720px", textWrap: "pretty" }}>
-                  In 2021, we established the Foundation as a 501(c)(3) nonprofit dedicated to creating a solution: a state-of-the-art, inclusive sports complex designed for all families. Our vision includes football, baseball, and softball fields, indoor batting cages, and community spaces, all built with accessibility at the forefront.
+                  As a 501(c)(3) nonprofit, the Foundation is dedicated to addressing these challenges through the development of the Hanson Family Sports Park—a state-of-the-art, inclusive sports complex featuring football, baseball, and softball fields, indoor batting cages, and community spaces, all designed with accessibility at the forefront.
                 </p>
                 <p style={{ fontSize: "17px", lineHeight: "calc(1em + 10px)", margin: "14px 0 0", maxWidth: "720px", textWrap: "pretty" }}>
                   At the heart of this project is our mission: every child deserves the opportunity to play. By expanding field space, keeping costs affordable, and creating a welcoming environment, we aim to remove barriers and ensure no child is left on the sidelines.
                 </p>
               </div>
 
-              <h3 style={{ margin: "36px 0 0", fontWeight: 900, fontStyle: "italic", textTransform: "uppercase", fontSize: "clamp(22px,2.4vw,30px)", lineHeight: "calc(1em + 8px)", color: "#00214D" }}>
-                The budget
-              </h3>
-
-              <div className="sj-campaign-budget" aria-label="Campaign budget summary">
+              <div className="sj-campaign-budget-block">
+                <h3 className="sj-budget-title">The budget</h3>
+                <div className="sj-campaign-budget" aria-label="Phase One budget">
                 <div>
                   <span>Phase One Total Cost</span>
                   <strong>$4,460,000</strong>
@@ -549,6 +461,7 @@ A place for St. Joseph kids to play, grow, and thrive.`}
                 <div>
                   <span>Community Campaign</span>
                   <strong>$1,008,332</strong>
+                </div>
                 </div>
               </div>
 
@@ -592,24 +505,37 @@ A place for St. Joseph kids to play, grow, and thrive.`}
               </div>
             </div>
 
-            <button
-              type="button"
-              className="sj-campaign-feature"
-              onClick={() => openLightbox(planImages, 2)}
-              aria-label="View larger aerial site plan for Hanson Family Sports Park"
+            <div
+              ref={visionVideoRef}
+              className={`sj-campaign-feature sj-campaign-video${visionVideoInView ? " is-playing" : ""}`}
             >
-              <img src={planImages[2].src} alt={planImages[2].alt} />
-              <span>Pictures of the plan</span>
-            </button>
+              {visionVideoInView ? (
+                <iframe
+                  className="sj-campaign-video-el"
+                  src="https://www.youtube.com/embed/M_XnO_lXDUs?autoplay=1&mute=1&loop=1&playlist=M_XnO_lXDUs&rel=0&modestbranding=1&playsinline=1"
+                  title="SJYSF vision video"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              ) : (
+                <>
+                  <img src={planFeatureImage.src} alt={planFeatureImage.alt} />
+                  <span>Watch the film</span>
+                </>
+              )}
+            </div>
           </div>
 
+          <InteractiveSitePlan />
+
           <div className="sj-campaign-plans">
-            {planImages.map((img, idx) => (
+            {planGalleryImages.map((img, idx) => (
               <button
                 key={img.src}
                 type="button"
                 className="sj-campaign-plan"
-                onClick={() => openLightbox(planImages, idx)}
+                onClick={() => openLightbox(planImages, idx + 1)}
                 aria-label={`View larger: ${img.alt}`}
               >
                 <img src={img.src} alt={img.alt} />
@@ -1035,12 +961,9 @@ A place for St. Joseph kids to play, grow, and thrive.`}
                   </span>
                   <span style={{position: 'absolute', top: '-18px', right: '28px', width: '10px', height: '18px', background: '#3A3F42', borderRadius: '2px 2px 0 0'}}>
                   </span>
-                  <div style={{background: '#1A1F21', borderRadius: '6px', padding: '14px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px'}}>
+                  <div style={{background: '#1A1F21', borderRadius: '6px', padding: '14px 16px', display: 'flex', alignItems: 'center'}}>
                     <span style={{fontWeight: '900', fontSize: '22px', textTransform: 'uppercase', letterSpacing: '.1em', color: '#fff', lineHeight: '1.2'}}>
                       {g.title}
-                    </span>
-                    <span style={{background: '#000', border: '1px solid #3A3F42', padding: '5px 10px', fontSize: '11px', fontWeight: '900', letterSpacing: '.18em', textTransform: 'uppercase', color: '#E7BA22', textShadow: '0 0 8px rgba(231,186,34,.6)', lineHeight: '1.2', whiteSpace: 'nowrap'}}>
-                      {g.sub}
                     </span>
                   </div>
                   <div style={{marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '6px'}}>
@@ -1099,7 +1022,7 @@ A place for St. Joseph kids to play, grow, and thrive.`}
               Gallery
             </div>
             <h2 style={{fontWeight: '900', fontStyle: 'italic', textTransform: 'uppercase', fontSize: 'clamp(38px,4.6vw,64px)', lineHeight: 'calc(1em + 10px)', letterSpacing: '-.02em', margin: '16px 0 0'}}>
-              From the
+              From the{" "}
               <span style={{color: '#E7BA22'}}>
                 sidelines
               </span>
@@ -1107,28 +1030,8 @@ A place for St. Joseph kids to play, grow, and thrive.`}
             <p style={{margin: '14px 0 0', maxWidth: '560px', fontSize: '16px', lineHeight: 'calc(1em + 10px)', color: '#D9E1EE'}}>
               Park renderings of the plan, plus photos from our community and game days.
             </p>
-            <div className="sj-gallery-tabs" role="tablist" aria-label="Gallery categories">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={galleryCategory === "park"}
-                className={`sj-gallery-tab${galleryCategory === "park" ? " is-active" : ""}`}
-                onClick={() => setGalleryCategory("park")}
-              >
-                <span style={{ display: "inline-block", transform: "skewX(12deg)" }}>Park</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={galleryCategory === "photos"}
-                className={`sj-gallery-tab${galleryCategory === "photos" ? " is-active" : ""}`}
-                onClick={() => setGalleryCategory("photos")}
-              >
-                <span style={{ display: "inline-block", transform: "skewX(12deg)" }}>Gallery</span>
-              </button>
-            </div>
           </div>
-          <div className="sj-gallery-grid" role="tabpanel">
+          <div className="sj-gallery-grid">
             {galleryItems.map((g, gIdx) => (
               <button
                 key={g.src}
